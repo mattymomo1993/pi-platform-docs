@@ -1,0 +1,21 @@
+# Flipper Zero external-app manifest for "Pi Link".
+# Build with ufbt (micro Flipper Build Tool) from this directory:
+#     python3 -m pip install --upgrade ufbt
+#     ufbt            # produces dist/pi_link.fap
+#     ufbt launch     # build + upload + run on a connected Flipper
+#
+# Targets official firmware (OFW). Also builds on Momentum/Unleashed/RogueMaster;
+# if furi_hal_serial symbols differ on an older fork, update ufbt's SDK channel.
+
+App(
+    appid="pi_link",
+    name="Pi Link",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="pi_link_app",
+    stack_size=2 * 1024,
+    fap_category="GPIO",
+    fap_author="you",
+    fap_version="1.0",
+    fap_description="UART bridge to a Raspberry Pi Zero over GPIO pins 13/14 (USART, 3V3). Shows status from the Pi and sends it commands.",
+    requires=["gui"],
+)
