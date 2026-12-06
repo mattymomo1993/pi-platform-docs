@@ -1,0 +1,31 @@
+# systemd unit for Watchtower — runs the LAN monitor at boot, restarts on crash.
+#
+# Install:
+#   sudo mkdir -p /opt/watchtower
+#   sudo cp watchtower.py /opt/watchtower/
+#   sudo cp watchtower.service /etc/systemd/system/
+#   # edit the ExecStart line below for your interface + ntfy topic
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now watchtower
+#   journalctl -u watchtower -f        # watch live
+
+[Unit]
+Description=Watchtower LAN new-device monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/watchtower
+ExecStart=/usr/bin/python3 /opt/watchtower/watchtower.py \
+    --interface eth0 \
+    --interval 60 \
+    --known-file /opt/watchtower/known_devices.json \
+    --logfile /opt/watchtower/watchtower.log \
+    --ntfy-topic CHANGE-ME-to-a-long-secret-string
+Restart=always
+RestartSec=10
+User=root
+
+[Install]
+WantedBy=multi-user.target
